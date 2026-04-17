@@ -1,0 +1,11 @@
+// Check if service worker is supported
+if ('serviceWorker' in navigator) {
+    // Register the service worker
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+            console.log('Service Worker registered with scope:', registration.scope);
+        }).catch(function(error) {
+            console.error('Service Worker registration failed:', error);
+        });
+    });
+}
